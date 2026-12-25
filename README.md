@@ -9,6 +9,38 @@ Overlay and compare any **2023 and 2024** curves on one plot (drag or click to a
 glossary decodes every label):
 **https://santanumahata.github.io/HLT-diphoton-efficiency-2024-results/**
 
+## Current results (25 December 2026)
+
+`csvs/`, `efficiency_plots/`, `fit_plots/` and `jsons/` hold this run, for preBPix and postBPix. `fullPath/` is from an
+earlier production and was not redone.
+
+**What is new**
+- **pT bins start at 18 GeV for both legs.** The seeded leg is measured through its 30 GeV turn-on:
+  18, 25, 28, 30, 32, 35, 37, 40, 45, 50, 60, 70, 90, ∞. Unseeded: 18, 21, 25, 28, 31, 35, 40, 45, 50, 60, 70, 90, ∞.
+- **New fit settings.** Each fit starts above the mass where the pT cuts remove events (2·√(35·pT) GeV), parameters stuck
+  at a limit are frozen in a second fit, and the failing fit takes its tail shape from the passing fit.
+- **Yield errors** are the plain fit errors times √(Σw²/Σw). The `SumW2Error` option used in tests was unstable.
+
+**Where each value comes from** (column `method`)
+- `fit` (184 of 250 bins): both fits converged with an accurate error matrix, possible errors and a free Z peak, and
+  there are at least 50 passing signal events.
+- `cut-and-count` (66 bins): every other bin, and always the seeded leg below 28 GeV. Signal region 80–100 GeV,
+  background from 60–80 and 100–120 GeV.
+
+**What the uncertainty contains**
+- Fit bins: fit error ⊕ |eff(CMS shape) − eff(Exponential)|.
+- Cut-and-count bins: statistical error only.
+- **Not included:** the difference between fit and cut-and-count. It is larger than the quoted uncertainty in 45 of
+  the 184 fit bins, so the uncertainty can be too small there. Both values are in the CSV.
+
+**CSV columns:** use `efficiency`, `total_unc_hi` and `total_unc_lo`. `eff_cms`, `eff_exp` and `eff_count` are the single
+methods, for comparison.
+
+**TriggerSF JSONs:** nominal, up and down in |η_SC| × R9 × pT. The seeded leg is 0 below 18 GeV. Barrel R9 < 0.50 and
+endcap R9 < 0.90 are not measured and take the nearest category; |η_SC| > 3 is 1.
+
+**Fit pictures:** the errors printed on them do not include the event-weight factor √(Σw²/Σw); the CSV and JSONs do.
+
 ## What the labels mean
 
 **Two data-taking eras** (2023 is split at the BPix pixel-detector boundary):
@@ -29,13 +61,14 @@ fired the seeded leg).
 EE R9 0.90–0.93 / > 0.93.
 
 **Fit model:** signal = Breit–Wigner ⊗ double-sided Crystal Ball; background = RooCMSShape
-(nominal, `bwDscbCms`) or Exponential (alternate, `bwDscbExp`). Efficiency = fitted pass fraction.
+(nominal, `bwDscbCms`) or Exponential (alternate, `bwDscbExp`). Fit efficiency = fitted pass fraction.
 
 ## Layout
 
 - `csvs/hlt_2023_trigger_efficiency_asym_errors.csv` — consolidated efficiencies + asymmetric
   uncertainties (standard selection).
-- `efficiency_plots/` — efficiency vs probe pT, one panel per (era, leg).
+- `efficiency_plots/` — efficiency vs probe pT, one plot per (era, leg), all pT bins at their upper edge (categories shifted
+  by up to 0.6 GeV for visibility); open markers are cut-and-count.
 - `fit_plots/{preBPix,postBPix}/…` — the individual tag-and-probe mass-fit plots.
 - `jsons/2023{preBPix,postBPix}/TriggerSF_*.json` — HiggsDNA `TriggerSF` correctionlib JSONs
   (SCEta × r9 × pt multibinning, nominal / up / down; lead ↔ seed, sublead ↔ unseed).
@@ -48,7 +81,7 @@ means the **same** full-HLT-path requirement as this repo's `fullPath/` subtree.
 2023 splits on data-taking era (preBPix / postBPix), whereas 2024 splits on how the η–R9 reweighting
 was derived (noPresel / withPresel).
 
-## Update (2026-11-25): Cone-based H/E preselection fix (`probe_hoe_bc < 0.08`)
+## Earlier production (2026-11-25, replaced): Cone-based H/E preselection fix (`probe_hoe_bc < 0.08`)
 
 The standard selection (`csvs/`, `efficiency_plots/`, `fit_plots/`, and `jsons/`) has been updated
 after fixing the MiniAOD TnP ntuplizer H/E branch swap: switching the offline probe cut from
@@ -67,7 +100,7 @@ single-tower `probe_hoe < 0.08` (`hadTowOverEm()`) to cone-based `probe_hoe_bc <
   `[0.0, 0.56, 0.85, 0.90, 999.0]` to `[0.0, 0.55, 0.85, 0.93, 999.0]` to match the fitter bins.
 - **Note:** `fullPath/` remains from the previous production and has not been re-run yet.
 
-## Update (2026-11-26): Full AN-24-116 preselection alignment (`opt2_20261125`)
+## Earlier production (2026-11-26, replaced): Full AN-24-116 preselection alignment (`opt2_20261125`)
 
 All 20 standard 2023 categories (`preBPix` & `postBPix` × `{seeded, unseeded}` × 5 η–R9 bins) were
 re-run natively in the latest `CMSSW_11_2_0` `egm_tnp_analysis` framework (`BW×DSCB + Minos`,
