@@ -17,21 +17,21 @@ earlier production and was not redone.
 **What is new**
 - **pT bins start at 18 GeV for both legs.** The seeded leg is measured through its 30 GeV turn-on:
   18, 25, 28, 30, 32, 35, 37, 40, 45, 50, 60, 70, 90, ∞. Unseeded: 18, 21, 25, 28, 31, 35, 40, 45, 50, 60, 70, 90, ∞.
-- **New fit settings.** Each fit starts above the mass where the pT cuts remove events (2·√(35·pT) GeV), parameters stuck
-  at a limit are frozen in a second fit, and the failing fit takes its tail shape from the passing fit.
+- **New fit settings.** Every fit covers the standard 60–120 GeV window. Parameters stuck at a limit are frozen in a
+  second fit, and the failing fit takes its tail shape from the passing fit.
 - **Yield errors** are the plain fit errors times √(Σw²/Σw). The `SumW2Error` option used in tests was unstable.
 
 **Where each value comes from** (column `method`)
-- `fit` (184 of 250 bins): both fits converged with an accurate error matrix, possible errors and a free Z peak, and
+- `fit` (193 of 250 bins): both fits converged with an accurate error matrix, possible errors and a free Z peak, and
   there are at least 50 passing signal events.
-- `cut-and-count` (66 bins): every other bin, and always the seeded leg below 28 GeV. Signal region 80–100 GeV,
+- `cut-and-count` (57 bins): every other bin, and always the seeded leg below 28 GeV. Signal region 80–100 GeV,
   background from 60–80 and 100–120 GeV.
 
 **What the uncertainty contains**
 - Fit bins: fit error ⊕ |eff(CMS shape) − eff(Exponential)|.
 - Cut-and-count bins: statistical error only.
-- **Not included:** the difference between fit and cut-and-count. It is larger than the quoted uncertainty in 45 of
-  the 184 fit bins, so the uncertainty can be too small there. Both values are in the CSV.
+- **Not included:** the difference between fit and cut-and-count. It is larger than the quoted uncertainty in 54 of
+  the 193 fit bins, so the uncertainty can be too small there. Both values are in the CSV.
 
 **CSV columns:** use `efficiency`, `total_unc_hi` and `total_unc_lo`. `eff_cms`, `eff_exp` and `eff_count` are the single
 methods, for comparison.
